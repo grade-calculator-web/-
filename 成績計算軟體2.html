@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>成績計算軟體</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    label { display: inline-block; width: 150px; margin-top: 10px; }
+    input { width: 100px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+    #result, #simulate { margin-top: 20px; font-weight: bold; }
+    .pass { color: green; }
+    .fail { color: red; }
+    .warning { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>
+    成績計算軟體  
+    <span class="warning">僅供參考，不代表實際學期分數</span>
+  </h2>
+  <p>輸入各項分數，計算第三次段考至少要考多少分，才能達到總平均 60 分。</p>
+
+  <label>第一次段考(20%)：</label><input type="number" id="exam1"><br>
+  <label>第二次段考(20%)：</label><input type="number" id="exam2"><br>
+  <label>平時考平均(15%)：</label><input type="number" id="quiz"><br>
+  <label>作業平均(15%)：</label><input type="number" id="hw"><br>
+  <label>課堂表現(10%)：</label><input type="number" id="perf"><br>
+
+  <button onclick="calculate()">計算需要分數</button>
+
+  <div id="result"></div>
+
+  <hr>
+  <h3>預測學期總平均</h3>
+  <p>輸入你第三次段考可能獲得的分數，來估算你的學期總平均分數。</p>
+  <label>第三次段考：</label><input type="number" id="exam3"><br>
+  <button onclick="simulate()">你的學期總平均</button>
+
+  <div id="simulate"></div>
+
+  <script>
+    function calculate() {
+      let exam1 = parseFloat(document.getElementById("exam1").value) || 0;
+      let exam2 = parseFloat(document.getElementById("exam2").value) || 0;
+      let quiz = parseFloat(document.getElementById("quiz").value) || 0;
+      let hw = parseFloat(document.getElementById("hw").value) || 0;
+      let perf = parseFloat(document.getElementById("perf").value) || 0;
+
+      let currentScore = (exam1 * 0.2) + (exam2 * 0.2) + (quiz * 0.15) + (hw * 0.15) + (perf * 0.1);
+      let neededExam3 = (60 - currentScore) / 0.2;
+
+      let resultDiv = document.getElementById("result");
+      if (neededExam3 > 100) {
+        resultDiv.innerText = "即使第三次段考考滿分，也無法達到 60 分。";
+        resultDiv.className = "fail";
+      } else if (neededExam3 < 0) {
+        resultDiv.innerText = "你已經確定總平均 ≥ 60，不需要擔心第三次段考分數。";
+        resultDiv.className = "pass";
+      } else {
+        resultDiv.innerText = "第三次段考至少需要考 " + neededExam3.toFixed(2) + " 分，才能達到總平均 60 分。";
+        resultDiv.className = (neededExam3 <= 60) ? "pass" : "fail";
+      }
+    }
+
+    function simulate() {
+      let exam1 = parseFloat(document.getElementById("exam1").value) || 0;
+      let exam2 = parseFloat(document.getElementById("exam2").value) || 0;
+      let quiz = parseFloat(document.getElementById("quiz").value) || 0;
+      let hw = parseFloat(document.getElementById("hw").value) || 0;
+      let perf = parseFloat(document.getElementById("perf").value) || 0;
+      let exam3 = parseFloat(document.getElementById("exam3").value) || 0;
+
+      let totalScore = (exam1 * 0.2) + (exam2 * 0.2) + (exam3 * 0.2) + (quiz * 0.15) + (hw * 0.15) + (perf * 0.1);
+
+      let simulateDiv = document.getElementById("simulate");
+      simulateDiv.innerText = "總平均為 " + totalScore.toFixed(2) + " 分。";
+      simulateDiv.className = (totalScore >= 60) ? "pass" : "fail";
+    }
+  </script>
+</body>
+</html>
